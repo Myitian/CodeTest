@@ -14,16 +14,16 @@ authors = "${mod_author}"
 description = "${mod_description}"
 logoFile = "logo.png"
 
-[[dependencies.${ mod_id }]]
+[[dependencies.${mod_id}]]
 modId = "neoforge"
 type = "required"
 versionRange = "[1,)"
 ordering = "NONE"
-side = "BOTH"
+side = "CLIENT"
 
-[[dependencies.${ mod_id }]]
+[[dependencies.${mod_id}]]
 modId = "minecraft"
 type = "required"
 versionRange = "${supported_minecraft_version_neoforge}"
 ordering = "NONE"
-side = "BOTH"
+side = "CLIENT"

@@ -3,12 +3,13 @@ package net.myitian.codetest;
 import dev.architectury.injectables.annotations.ExpectPlatform;
 import net.minecraft.commands.arguments.coordinates.Coordinates;
 import net.minecraft.core.BlockPos;
+import org.jetbrains.annotations.Nullable;
 
 import java.nio.file.Path;
 
 public final class PlatformUtil {
     @ExpectPlatform
-    public static <S> BlockPos getBlockPos(Coordinates coordinates, S source) {
+    public static <S> @Nullable BlockPos getBlockPos(Coordinates coordinates, S source) {
         throw new AssertionError();
     }
 

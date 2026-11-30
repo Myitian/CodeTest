@@ -40,8 +40,8 @@ public final class CodeTestMixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (mixinClassName.startsWith("net.myitian.codetest.mixin.litematica.")) {
-            if (!PlatformUtil.isModLoaded("litematica")) {
-                CodeTest.LOGGER.info("Litematica is not loaded, skipping mixin: {}", mixinClassName);
+            if (!PlatformUtil.isModLoaded("litematica") && !PlatformUtil.isModLoaded("forgematica")) {
+                CodeTest.LOGGER.info("Litematica/Forgematica is not loaded, skipping mixin: {}", mixinClassName);
                 return false;
             }
         }

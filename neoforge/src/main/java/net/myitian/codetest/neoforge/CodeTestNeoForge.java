@@ -12,7 +12,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 
 @Mod(CodeTest.MOD_ID)
-public class CodeTestNeoForge {
+public final class CodeTestNeoForge {
     @Mod.EventBusSubscriber(modid = CodeTest.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
     public static final class ForgeBus {
         @SubscribeEvent

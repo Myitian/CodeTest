@@ -18,7 +18,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
 
-public class StringSerialization {
+public final class StringSerialization {
     public static @Nullable BlockInput deserializeBlockInput(@Nullable String str) {
         return deserializeBlockInput(str, true);
     }

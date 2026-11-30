@@ -3,7 +3,7 @@ package net.myitian.codetest.text;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import org.jetbrains.annotations.Nullable;
 
-public class TextUtil {
+public final class TextUtil {
     public static int getNextBoundary(String string, int position, boolean skipOverSpaces) {
         int len = string.length();
         if (position < 0 || len == 0) return 0;

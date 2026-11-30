@@ -20,7 +20,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
-public class StringBuilderSerialization {
+public final class StringBuilderSerialization {
     @Contract("null, _ -> new; !null, _ -> param1")
     public static StringBuilder serializeBlockInput(
         @Nullable StringBuilder sb,

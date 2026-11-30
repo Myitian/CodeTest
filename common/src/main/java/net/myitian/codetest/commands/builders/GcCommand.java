@@ -4,7 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.network.chat.Component;
-import net.myitian.codetest.GCMonitorUtils;
+import net.myitian.codetest.GCMonitorUtil;
 import net.myitian.codetest.commands.CommandBuilder;
 import net.myitian.codetest.commands.CommandFeedback;
 
@@ -27,7 +27,7 @@ public record GcCommand<S>(CommandBuilder<S> builder) {
 
     private int info(CommandContext<S> context) {
         CommandFeedback feedback = builder.feedback().apply(context.getSource());
-        GCMonitorUtils.printGCStats(feedback);
+        GCMonitorUtil.printGCStats(feedback);
         return Command.SINGLE_SUCCESS;
     }
 }

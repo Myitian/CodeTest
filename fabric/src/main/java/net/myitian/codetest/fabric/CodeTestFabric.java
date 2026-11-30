@@ -13,7 +13,7 @@ import net.myitian.codetest.CodeTest;
 import net.myitian.codetest.commands.CommandBuilder;
 import net.myitian.codetest.commands.CommandFeedback;
 
-public class CodeTestFabric implements ClientModInitializer {
+public final class CodeTestFabric implements ClientModInitializer {
     private static void commonSetup(Minecraft client) {
         CodeTest.reloadConfig();
     }

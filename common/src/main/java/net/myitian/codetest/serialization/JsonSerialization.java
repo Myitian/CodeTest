@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.util.Collection;
 import java.util.function.Consumer;
 
-public class JsonSerialization {
+public final class JsonSerialization {
     public static @Nullable Component deserializeComponent(JsonReader reader) throws IOException {
         JsonElement element = TypeAdapters.JSON_ELEMENT.read(reader);
         return Component.Serializer.fromJson(element);

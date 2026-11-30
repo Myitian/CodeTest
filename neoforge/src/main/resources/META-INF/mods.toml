@@ -19,4 +19,4 @@ modId = "minecraft"
 mandatory = true
 versionRange = "${supported_minecraft_version_neoforge}"
 ordering = "NONE"
-side = "BOTH"
+side = "CLIENT"

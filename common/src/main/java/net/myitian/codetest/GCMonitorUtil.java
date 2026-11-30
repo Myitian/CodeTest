@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public final class GCMonitorUtils {
+public final class GCMonitorUtil {
     private static final MutableComponent HEADER_PART = Component.literal("=======")
         .withStyle(ChatFormatting.WHITE);
     private static final MutableComponent HEADER = HEADER_PART.copy()

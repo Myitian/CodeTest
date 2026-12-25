@@ -6,6 +6,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.commands.data.BlockDataAccessor;
@@ -16,10 +17,11 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.myitian.codetest.CodeTest;
+import net.myitian.codetest.Utils;
 import net.myitian.codetest.commands.CommandBuilder;
 import net.myitian.codetest.commands.CommandFeedback;
 
+import java.util.Objects;
 import java.util.Optional;
 
 public record HitTestCommand<S>(CommandBuilder<S> builder) {
@@ -30,7 +32,7 @@ public record HitTestCommand<S>(CommandBuilder<S> builder) {
         Class<?> $class;
         if (hitResult instanceof BlockHitResult blockHitResult) {
             feedback.sendFeedback(Component.literal("BlockHitResult").withStyle(ChatFormatting.YELLOW));
-            $class = minecraft.level
+            $class = Objects.requireNonNull(minecraft.level)
                 .getBlockState(blockHitResult.getBlockPos())
                 .getBlock()
                 .getClass();
@@ -41,7 +43,7 @@ public record HitTestCommand<S>(CommandBuilder<S> builder) {
             // This shouldn't happen. Hit tests in Minecraft should fall back to the air block by default.
             return 0;
         }
-        CodeTest.printAncestors(feedback, $class);
+        Utils.printAncestors(feedback, $class);
         return Command.SINGLE_SUCCESS;
     }
 
@@ -63,7 +65,8 @@ public record HitTestCommand<S>(CommandBuilder<S> builder) {
         if (hitResult instanceof BlockHitResult blockHitResult) {
             feedback.sendFeedback(Component.literal("BlockHitResult").withStyle(ChatFormatting.YELLOW));
             BlockPos pos = blockHitResult.getBlockPos();
-            BlockEntity blockEntity = minecraft.level.getBlockEntity(pos);
+            BlockEntity blockEntity = Objects.requireNonNull(minecraft.level)
+                .getBlockEntity(pos);
             if (blockEntity != null) {
                 accessor = new BlockDataAccessor(blockEntity, pos);
             }

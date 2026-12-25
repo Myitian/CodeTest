@@ -8,10 +8,11 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.myitian.codetest.CodeTest;
 import net.myitian.codetest.LitematicaPrinterExtension;
+import net.myitian.codetest.Utils;
 import net.myitian.codetest.commands.CommandBuilder;
 import net.myitian.codetest.commands.CommandFeedback;
+import org.jetbrains.annotations.Nullable;
 
 import java.lang.reflect.Modifier;
 import java.util.Map;
@@ -27,7 +28,7 @@ public record LitematicaPrinterCommand<S>(CommandBuilder<S> builder) {
                 .sendFeedback(Component.literal("added " + typeName));
             return Command.SINGLE_SUCCESS;
         } catch (Exception ex) {
-            throw new SimpleCommandExceptionType(CodeTest.throwableToComponent(ex)).create();
+            throw new SimpleCommandExceptionType(Utils.throwableToComponent(ex)).create();
         }
     }
 
@@ -57,7 +58,7 @@ public record LitematicaPrinterCommand<S>(CommandBuilder<S> builder) {
                 .sendFeedback(Component.literal("fetch " + size + " entries"));
             return size;
         } catch (ReflectiveOperationException ex) {
-            throw new SimpleCommandExceptionType(CodeTest.throwableToComponent(ex)).create();
+            throw new SimpleCommandExceptionType(Utils.throwableToComponent(ex)).create();
         }
     }
 
@@ -65,20 +66,20 @@ public record LitematicaPrinterCommand<S>(CommandBuilder<S> builder) {
         try {
             LitematicaPrinterExtension.pullInteractiveBlocks();
             CommandFeedback feedback = builder.feedback().apply(context.getSource());
-            Set<Map.Entry<String, Class<?>>> entries = LitematicaPrinterExtension.getEntries();
+            Set<Map.Entry<String, @Nullable Class<?>>> entries = LitematicaPrinterExtension.getEntries();
             feedback.sendFeedback(Component.literal("InteractiveBlocks").withStyle(ChatFormatting.YELLOW));
-            for (Map.Entry<String, Class<?>> entry : entries) {
+            for (Map.Entry<String, @Nullable Class<?>> entry : entries) {
                 Class<?> $class = entry.getValue();
                 String name = LitematicaPrinterExtension.getClassName(entry.getKey(), $class);
                 feedback.sendFeedback(($class != null ? Modifier.isInterface($class.getModifiers()) ?
                     Component.literal("interface ").withStyle(ChatFormatting.GREEN) :
                     Component.literal("class ").withStyle(ChatFormatting.AQUA) :
                     Component.literal("unknown ").withStyle(ChatFormatting.GRAY))
-                    .append(CodeTest.getCopyToClipboardComponent(name)));
+                    .append(Utils.getCopyToClipboardComponent(name)));
             }
             return Command.SINGLE_SUCCESS;
         } catch (ReflectiveOperationException ex) {
-            throw new SimpleCommandExceptionType(CodeTest.throwableToComponent(ex)).create();
+            throw new SimpleCommandExceptionType(Utils.throwableToComponent(ex)).create();
         }
     }
 
@@ -90,7 +91,7 @@ public record LitematicaPrinterCommand<S>(CommandBuilder<S> builder) {
                 .sendFeedback(Component.literal("reloaded"));
             return Command.SINGLE_SUCCESS;
         } catch (Exception ex) {
-            throw new SimpleCommandExceptionType(CodeTest.throwableToComponent(ex)).create();
+            throw new SimpleCommandExceptionType(Utils.throwableToComponent(ex)).create();
         }
     }
 
@@ -103,7 +104,7 @@ public record LitematicaPrinterCommand<S>(CommandBuilder<S> builder) {
                 .sendFeedback(Component.literal("removed " + typeName));
             return Command.SINGLE_SUCCESS;
         } catch (Exception ex) {
-            throw new SimpleCommandExceptionType(CodeTest.throwableToComponent(ex)).create();
+            throw new SimpleCommandExceptionType(Utils.throwableToComponent(ex)).create();
         }
     }
 }

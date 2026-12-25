@@ -137,19 +137,18 @@ public final class Config {
         customGameModeSwitcherScreen = true;
     }
 
-    public static boolean save(File configFile) {
+    public static void save(File configFile) {
         try (var writer = new JsonWriter(new FileWriter(configFile))) {
             writer.setHtmlSafe(false);
             writer.setIndent("  ");
-            return save(writer);
+            save(writer);
         } catch (Exception e) {
             CodeTest.LOGGER.warn("Failed to write config: {}", e.getLocalizedMessage());
         }
-        return false;
     }
 
-    public static boolean save(JsonWriter writer) throws IOException {
-        return CODEC.serialize(writer);
+    public static void save(JsonWriter writer) throws IOException {
+        CODEC.serialize(writer);
     }
 
     public static void setGameModes(Collection<GameModeSwitcherScreen.GameModeIcon> gameModes) {

@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(TaskPasteSchematicPerChunkCommand.class)
 abstract class TaskPasteSchematicPerChunkCommand_Mixin extends TaskBase {
     @Unique
-    private static final ThreadLocal<State> codeTest$state = new ThreadLocal<>();
+    private static final ThreadLocal<@Nullable State> codeTest$state = new ThreadLocal<>();
 
     @Inject(method = "generateStrips", at = @At(value = "HEAD"))
     private void generateStrips(int[][][] workArr, Direction stripDirection, IntBoundingBox box, ChunkSchematic chunk, boolean ignoreBeFromFill, CallbackInfo ci) {

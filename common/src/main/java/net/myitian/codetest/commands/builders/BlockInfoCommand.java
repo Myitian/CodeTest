@@ -6,23 +6,26 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.commands.data.BlockDataAccessor;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.myitian.codetest.CodeTest;
+import net.myitian.codetest.Utils;
 import net.myitian.codetest.commands.BlockPosArgumentEx;
 import net.myitian.codetest.commands.CommandBuilder;
 import net.myitian.codetest.commands.CommandFeedback;
 
+import java.util.Objects;
+
 public record BlockInfoCommand<S>(CommandBuilder<S> builder) {
     private int $class(CommandContext<S> context) throws CommandSyntaxException {
-        Minecraft minecraft = Minecraft.getInstance();
-        BlockPos pos = BlockPosArgumentEx.getInWorldBlockPos(context, minecraft.level, "pos");
-        Class<?> $class = minecraft.level.getBlockState(pos).getBlock().getClass();
+        ClientLevel level = Objects.requireNonNull(Minecraft.getInstance().level);
+        BlockPos pos = BlockPosArgumentEx.getInWorldBlockPos(context, level, "pos");
+        Class<?> $class = level.getBlockState(pos).getBlock().getClass();
         CommandFeedback feedback = builder.feedback().apply(context.getSource());
-        CodeTest.printAncestors(feedback, $class);
+        Utils.printAncestors(feedback, $class);
         return Command.SINGLE_SUCCESS;
     }
 
@@ -36,9 +39,9 @@ public record BlockInfoCommand<S>(CommandBuilder<S> builder) {
     }
 
     private int data(CommandContext<S> context) throws CommandSyntaxException {
-        Minecraft minecraft = Minecraft.getInstance();
-        BlockPos pos = BlockPosArgumentEx.getInWorldBlockPos(context, minecraft.level, "pos");
-        BlockEntity blockEntity = minecraft.level.getBlockEntity(pos);
+        ClientLevel level = Objects.requireNonNull(Minecraft.getInstance().level);
+        BlockPos pos = BlockPosArgumentEx.getInWorldBlockPos(context, level, "pos");
+        BlockEntity blockEntity = level.getBlockEntity(pos);
         Component message;
         if (blockEntity == null) {
             message = Component.literal("No NBT data found!").withStyle(ChatFormatting.RED);

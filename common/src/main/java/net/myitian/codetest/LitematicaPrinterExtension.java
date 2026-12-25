@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.Set;
 
 public final class LitematicaPrinterExtension {
-    public static final File CONFIG = CodeTest.CONFIG_DIR.resolve("litematica-printer-extension.txt").toFile();
+    public static final File CONFIG = CodeTest.CONFIG_DIR.resolve("LitematicaPrinterExtension.txt").toFile();
     public static final LinkedHashMap<String, @Nullable Class<?>> interactiveBlocksMap = new LinkedHashMap<>();
     public static @Nullable Field interactiveBlocks = null;
 

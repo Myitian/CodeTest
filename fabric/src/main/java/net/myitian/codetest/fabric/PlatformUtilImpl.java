@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 import java.nio.file.Path;
 
@@ -22,7 +23,7 @@ public final class PlatformUtilImpl {
         return FabricLoader.getInstance().isModLoaded(modId);
     }
 
-    public static <S> BlockPos getBlockPos(Coordinates coordinates, S source) {
+    public static <S> @Nullable BlockPos getBlockPos(Coordinates coordinates, S source) {
         if (source instanceof FabricClientCommandSource s) {
             if (coordinates instanceof WorldCoordinates wc) {
                 Vec3 vec3 = s.getPosition();

@@ -4,7 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import net.myitian.codetest.CodeTest;
+import net.myitian.codetest.Utils;
 import net.myitian.codetest.commands.CommandBuilder;
 import net.myitian.codetest.commands.CommandFeedback;
 import org.apache.commons.lang3.ClassUtils;
@@ -18,10 +18,10 @@ public record ReflectionQueryCommand<S>(CommandBuilder<S> builder) {
         String typeName = StringArgumentType.getString(context, "typeName");
         try {
             Class<?> $class = ClassUtils.getClass(typeName);
-            feedback.sendFeedback(CodeTest.getClassNameComponent($class));
-            CodeTest.printAncestors(feedback, $class);
+            feedback.sendFeedback(Utils.getClassNameComponent($class));
+            Utils.printAncestors(feedback, $class);
         } catch (ClassNotFoundException ex) {
-            feedback.sendError(CodeTest.throwableToComponent(ex));
+            feedback.sendError(Utils.throwableToComponent(ex));
             return 0;
         }
         return Command.SINGLE_SUCCESS;
@@ -56,10 +56,10 @@ public record ReflectionQueryCommand<S>(CommandBuilder<S> builder) {
         String typeName = StringArgumentType.getString(context, "typeName");
         try {
             Class<?> $class = ClassUtils.getClass(typeName);
-            feedback.sendFeedback(CodeTest.getClassNameComponent($class));
-            CodeTest.printMembers(feedback, memberExtractor.apply($class));
+            feedback.sendFeedback(Utils.getClassNameComponent($class));
+            Utils.printMembers(feedback, memberExtractor.apply($class));
         } catch (ClassNotFoundException ex) {
-            feedback.sendError(CodeTest.throwableToComponent(ex));
+            feedback.sendError(Utils.throwableToComponent(ex));
             return 0;
         }
         return Command.SINGLE_SUCCESS;

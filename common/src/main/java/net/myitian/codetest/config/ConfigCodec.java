@@ -38,13 +38,12 @@ public final class ConfigCodec {
         return fieldMap;
     }
 
-    public boolean serialize(JsonWriter writer) throws IOException {
+    public void serialize(JsonWriter writer) throws IOException {
         writer.beginObject();
         for (var fieldInfo : fieldMap.entrySet()) {
             writer.name(fieldInfo.getKey());
             fieldInfo.getValue().getRight().accept(writer);
         }
         writer.endObject();
-        return true;
     }
 }

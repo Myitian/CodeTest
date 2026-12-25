@@ -128,9 +128,9 @@ locate a JSON object similar to the following:
 },
 ```
 
-Adjust the relevant parameters to specify a different Mixin version—for example,
-version `0.8.6` (or higher) provided by SpongePowered, or version
-`0.12.0+mixin.0.8.5` (or higher) maintained by the FabricMC fork. For example:
+Adjust the relevant parameters to specify a different Mixin version—version `0.8.6`
+(or higher) provided by SpongePowered, or version `0.12.0+mixin.0.8.5` (or higher)
+maintained by the FabricMC fork. For example:
 ```json
 {
   "name": "net.fabricmc:sponge-mixin:0.13.4+mixin.0.8.5",
